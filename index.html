@@ -1,6 +1,6 @@
 <!-- ============================================================================
-     IRONTRACK OS — FULL UPDATED CODE (PART 1 OF 4)
-     Paste this block first (Top of file: <!DOCTYPE html> to utils.getLiftWorldStats)
+     IRONTRACK OS — FULL UPDATED CODE (SEGMENT 1 OF 4)
+     Top of file: <!DOCTYPE html> through store.syncExerciseGlobally
      ============================================================================ -->
 <!DOCTYPE html>
 <html lang="en">
@@ -121,9 +121,30 @@
         .lvl-tier-2 { background: linear-gradient(135deg, #a0a3a8, #5e6166); box-shadow: 0 0 10px rgba(160,163,168,0.4); color: #ffffff; }
         .lvl-tier-3 { background: linear-gradient(135deg, #d4af37, #8a7322); box-shadow: 0 0 15px rgba(212,175,55,0.5); color: #fff3c4; }
         .lvl-tier-4 { background: linear-gradient(135deg, #007aff, #00408a); box-shadow: 0 0 15px rgba(0,122,255,0.6); color: #d4e8ff; }
-        .lvl-tier-5 { background: linear-gradient(135deg, #2fa869, #155734); box-shadow: 0 0 20px rgba(47,168,105,0.7); color: #d1ffe6; }
-        .lvl-tier-6 { background: linear-gradient(135deg, #00e5ff, #007685); box-shadow: 0 0 25px rgba(0,229,255,0.8); color: #e0fdff; }
-        .lvl-tier-7 { background: linear-gradient(135deg, #9d00ff, #4e0080); box-shadow: 0 0 30px rgba(157,0,255,0.9); color: #f4e0ff; animation: pulseTier4 1.5s infinite; }
+        .lvl-tier-5 { background: linear-gradient(135deg, #2fa869, #155734); box-shadow: 0 0 20px rgba(47,168,105,0.7); color: #d1ffe6; animation: pulseRankEmerald 2s infinite; }
+        .lvl-tier-6 { background: linear-gradient(135deg, #00e5ff, #007685); box-shadow: 0 0 25px rgba(0,229,255,0.8); color: #e0fdff; animation: pulseRankDiamond 1.7s infinite; }
+        .lvl-tier-7 { background: linear-gradient(135deg, #ff2d85, #7a0040); box-shadow: 0 0 30px rgba(255,45,133,0.9); color: #ffe0f0; animation: pulseRankChampion 1.35s infinite; }
+        /* Emerald, Diamond & Champion Rank Flashing / Glowing Effects */
+        @keyframes pulseRankEmerald {
+            0%, 100% { box-shadow: 0 0 16px rgba(47, 168, 105, 0.35), inset 0 0 14px rgba(47, 168, 105, 0.15); border-color: #2fa869; }
+            50% { box-shadow: 0 0 34px rgba(47, 168, 105, 0.85), 0 0 12px #52ff9f, inset 0 0 26px rgba(47, 168, 105, 0.35); border-color: #7dffb8; }
+        }
+        @keyframes pulseRankDiamond {
+            0%, 100% { box-shadow: 0 0 18px rgba(0, 229, 255, 0.4), inset 0 0 16px rgba(0, 229, 255, 0.18); border-color: #00e5ff; }
+            50% { box-shadow: 0 0 40px rgba(0, 229, 255, 0.95), 0 0 16px #80f2ff, inset 0 0 30px rgba(0, 229, 255, 0.4); border-color: #b3f7ff; }
+        }
+        @keyframes pulseRankChampion {
+            0%, 100% { box-shadow: 0 0 22px rgba(255, 45, 133, 0.5), inset 0 0 20px rgba(255, 45, 133, 0.25); border-color: #ff2d85; }
+            50% { box-shadow: 0 0 48px rgba(255, 45, 133, 1), 0 0 22px #ff85b8, inset 0 0 36px rgba(255, 45, 133, 0.5); border-color: #ff9ec7; }
+        }
+        @keyframes crestFlashGlow {
+            0%, 100% { filter: drop-shadow(0 0 10px currentColor) brightness(1); transform: scale(1); }
+            50% { filter: drop-shadow(0 0 24px currentColor) drop-shadow(0 0 8px #ffffff) brightness(1.22); transform: scale(1.04); }
+        }
+        .rank-glow-5 { animation: pulseRankEmerald 2s infinite !important; }
+        .rank-glow-6 { animation: pulseRankDiamond 1.7s infinite !important; }
+        .rank-glow-7 { animation: pulseRankChampion 1.35s infinite !important; }
+        .rank-crest-flash { animation: crestFlashGlow 1.6s infinite ease-in-out; }
         h1, h2, h3, h4 { font-weight: 700; margin-bottom: 12px; }
         h1 { font-size: 24px; letter-spacing: -0.5px; margin: 0; line-height: 1.15; }
         h2 { font-size: 20px; color: var(--text-primary); } h3 { font-size: 16px; color: var(--text-secondary); }
@@ -541,7 +562,7 @@ const MEAL_WINDOW_CONFIG = [
     { type: 'Snacks', label: 'Snacks', img: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=500&q=80' }
 ];
 const RANK_NAMES = ['Copper', 'Bronze', 'Silver', 'Gold', 'Platinum', 'Emerald', 'Diamond', 'Champion'];
-const RANK_COLORS = ['#a32626', '#8c5129', '#a0a3a8', '#d4af37', '#007aff', '#2fa869', '#00e5ff', '#9d00ff'];
+const RANK_COLORS = ['#a32626', '#8c5129', '#a0a3a8', '#d4af37', '#007aff', '#2fa869', '#00e5ff', '#ff2d85'];
 const THEME_MAP = {
     olympus: { nav: ['fa-building-columns', 'fa-hand-fist', 'fa-bolt', 'fa-leaf', 'fa-scroll'], symbols: { streak: '⚡', pr: '🔱', bw: '⚖️', vol: '🗿', rest: '🫒', workout: '🏺', success: '👑', activity: '🐎', cardGoal: '🏛️', analytics: '📜', nutrition: '🍇', data: '🪙' } },
     dark: { nav: ['fa-home', 'fa-dumbbell', 'fa-bolt', 'fa-leaf', 'fa-user'], symbols: { streak: '🔥', pr: '🏆', bw: '⚖️', vol: '📊', rest: '🛋️', workout: '💪', success: '⭐', activity: '🏃‍♂️', cardGoal: '🎯', analytics: '📈', nutrition: '🍎', data: '🗄️' } },
@@ -724,7 +745,8 @@ const store = {
             overloadExerciseFilter: 'ALL_MUSCLE',
             highestRankIdx: 0,
             highestRankName: 'Copper V',
-            lastSeenRankLadderIdx: null
+            lastSeenRankLadderIdx: null,
+            lastRankSeasonMonth: null
         },
         variations: {},
         customExercises: [],
@@ -734,7 +756,8 @@ const store = {
     },
     migrate(state) {
         if(!state.user) state.user = { currentWeight: 90.0, targetWeight: 85.0, heightCm: 180, age: 25, activityFactor: 1.55, name: 'Athlete', handle: '@irontrack' };
-        if(state.user.targetWeight === undefined) state.user.targetWeight = 85.0;
+        if(state.user.targetWeight === undefined || parseFloat(state.user.targetWeight) <= 0) state.user.targetWeight = 85.0;
+        if(!state.user.currentWeight || parseFloat(state.user.currentWeight) <= 0) state.user.currentWeight = 90.0;
         if(!state.user.heightCm) state.user.heightCm = 180;
         if(!state.user.age) state.user.age = 25;
         if(!state.user.activityFactor) state.user.activityFactor = 1.55;
@@ -766,6 +789,15 @@ const store = {
         if(!state.history) state.history = { workouts: [], bodyweight: [], nutrition: [], cardio: [], challengeLogs: {}, actionOverrides: {}, manualPRs: [], progressPhotos: [] };
         if(!state.history.workouts) state.history.workouts = [];
         if(!state.history.bodyweight) state.history.bodyweight = [];
+        // Remove any invalid or 0kg missed bodyweight measurements so they never drag down averages
+        state.history.bodyweight = state.history.bodyweight.filter(b => b && b.date && !isNaN(parseFloat(b.weight)) && parseFloat(b.weight) > 0).map(b => ({
+            ...b,
+            weight: parseFloat(b.weight)
+        }));
+        if (state.history.bodyweight.length > 0) {
+            const latestBw = [...state.history.bodyweight].sort((a, b) => new Date(b.date) - new Date(a.date))[0];
+            if (latestBw && latestBw.weight > 0) state.user.currentWeight = latestBw.weight;
+        }
         if(!state.history.nutrition) state.history.nutrition = [];
         if(!state.history.cardio) state.history.cardio = [];
         if(!state.history.challengeLogs) state.history.challengeLogs = {};
@@ -949,15 +981,17 @@ const store = {
         this.save();
     },
     addBodyweight(weight, isoStr = null) {
+        const parsedW = parseFloat(weight);
+        if (isNaN(parsedW) || parsedW <= 0) return;
         const targetIso = isoStr || new Date().toISOString();
         const dStr = utils.getLocalISODate(targetIso);
         const existing = this.state.history.bodyweight.find(e => utils.getLocalISODate(e.date) === dStr);
         if (existing) {
-            existing.weight = parseFloat(weight);
+            existing.weight = parsedW;
         } else {
-            this.state.history.bodyweight.push({ date: targetIso, weight: parseFloat(weight) });
+            this.state.history.bodyweight.push({ date: targetIso, weight: parsedW });
         }
-        this.state.user.currentWeight = parseFloat(weight);
+        this.state.user.currentWeight = parsedW;
         if (this.state.history.actionOverrides && this.state.history.actionOverrides[dStr]) {
             delete this.state.history.actionOverrides[dStr]['weight'];
         }
@@ -971,7 +1005,12 @@ const store = {
         this.save();
         if(window.app && app.checkRankPromotion) app.checkRankPromotion();
     },
-    updateBodyweight(isoDate, newWeight) { const entry = this.state.history.bodyweight.find(e => e.date === isoDate); if(entry) { entry.weight = parseFloat(newWeight); this.state.user.currentWeight = parseFloat(newWeight); this.save(); } },
+    updateBodyweight(isoDate, newWeight) {
+        const parsedW = parseFloat(newWeight);
+        if (isNaN(parsedW) || parsedW <= 0) return;
+        const entry = this.state.history.bodyweight.find(e => e.date === isoDate);
+        if(entry) { entry.weight = parsedW; this.state.user.currentWeight = parsedW; this.save(); }
+    },
     updateNutrition(isoDate, field, val) { const entry = this.state.history.nutrition.find(e => e.date === isoDate); if(entry) { entry[field] = parseFloat(val) || 0; this.save(); } },
     deleteEntry(type, isoDate) { this.state.history[type] = this.state.history[type].filter(e => e.date !== isoDate); this.save(); },
     getExerciseHistory(exerciseName, variationStr = '') {
@@ -1134,6 +1173,10 @@ const store = {
         this.save();
     }
 };
+/* ============================================================================
+   IRONTRACK OS — FULL UPDATED CODE (SEGMENT 2A: COMPLETE `utils` OBJECT)
+   Paste this directly below `};` of `const store` from Segment 1.
+   ============================================================================ */
 const utils = {
     generateId: () => Math.random().toString(36).substr(2, 9),
     truncate: (str, maxLen = 28) => {
@@ -1248,8 +1291,18 @@ const utils = {
     },
     calcVolume: (sets) => sets.filter(s => s.completed).reduce((acc, s) => acc + ((parseFloat(s.weight)||0) * (parseFloat(s.reps)||0)), 0),
     calculateSMA: (data, period) => {
-        if (!data || data.length === 0) return []; let sma = [];
-        for (let i = 0; i < data.length; i++) { let start = Math.max(0, i - period + 1); let sum = 0, count = 0; for (let j = start; j <= i; j++) { sum += data[j].y; count++; } sma.push({ x: data[i].x, y: sum / count }); }
+        if (!data || data.length === 0) return [];
+        const validData = data.filter(pt => pt && typeof pt.y === 'number' && !isNaN(pt.y) && pt.y > 0);
+        let sma = [];
+        for (let i = 0; i < validData.length; i++) {
+            let start = Math.max(0, i - period + 1);
+            let sum = 0, count = 0;
+            for (let j = start; j <= i; j++) {
+                sum += validData[j].y;
+                count++;
+            }
+            if (count > 0) sma.push({ x: validData[i].x, y: sum / count });
+        }
         return sma;
     },
     getDayName: (dayIndex) => ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][dayIndex],
@@ -1438,11 +1491,6 @@ const utils = {
         const musclesArr = {}; Object.keys(muscles).forEach(m => { musclesArr[m] = Object.values(muscles[m]).sort((a,b)=>a.x-b.x); });
         const exercisesArr = {}; Object.keys(exercises).forEach(e => { exercisesArr[e] = Object.values(exercises[e]).sort((a,b)=>a.x-b.x); });
         const totalArr = Object.values(total).sort((a,b)=>a.x-b.x);
-/* ============================================================================
-   IRONTRACK OS — FULL UPDATED CODE (PART 2 OF 4)
-   Replaces the cutoff line `return { muscles: musclesArr, byMuscle: muscles`
-   at the end of Part 1 and continues through the end of `workoutEngine`.
-   ============================================================================ */
         return { muscles: musclesArr, byMuscle: musclesArr, total: totalArr, exercises: exercisesArr, byExercise: exercisesArr };
     },
     getE1RMHistory: (daysLimit = 28) => {
@@ -1713,7 +1761,7 @@ const utils = {
             return utils.getActionPlanItemSuccess(dStr, 'workout', auto);
         }
         else if (g.type === 'weight') {
-            const auto = store.state.history.bodyweight.some(w => w && w.date && utils.getLocalISODate(w.date) === dStr);
+            const auto = store.state.history.bodyweight.some(w => w && w.date && parseFloat(w.weight) > 0 && utils.getLocalISODate(w.date) === dStr);
             return utils.getActionPlanItemSuccess(dStr, 'weight', auto);
         }
         else if (g.type === 'nutrition') {
@@ -1753,7 +1801,7 @@ const utils = {
             if (utils.checkDaySuccess(fmtLocalD(d))) streak++; d.setDate(d.getDate() - 1);
             while(d >= start) { if (utils.checkDaySuccess(fmtLocalD(d))) { streak++; d.setDate(d.getDate() - 1); } else break; }
         } else {
-            const wDates = [...new Set(store.state.history.workouts.map(e => utils.getLocalISODate(e.date)))]; const bDates = [...new Set(store.state.history.bodyweight.map(e => utils.getLocalISODate(e.date)))]; const nDates = [...new Set(store.state.history.nutrition.filter(n => n.cal > 0).map(e => utils.getLocalISODate(e.date)))];
+            const wDates = [...new Set(store.state.history.workouts.map(e => utils.getLocalISODate(e.date)))]; const bDates = [...new Set(store.state.history.bodyweight.filter(b => b && parseFloat(b.weight) > 0).map(e => utils.getLocalISODate(e.date)))]; const nDates = [...new Set(store.state.history.nutrition.filter(n => n.cal > 0).map(e => utils.getLocalISODate(e.date)))];
             const isComplete = (dStr) => {
                 const dayIndex = utils.getDayIndexForISODate(dStr); const active = utils.getActiveRoutine(); const prog = active.days.find(x => x.day === dayIndex); const isRest = !prog || prog.workouts.length === 0; const loggedRest = store.state.history.workouts.some(w => utils.getLocalISODate(w.date) === dStr && w.isSkipped);
                 let possible = 3; let met = 0;
@@ -1892,7 +1940,7 @@ const utils = {
             rp += utils.getWeeklyHypertrophyStatus(monTs).hypertrophyRP;
         });
         rp += store.state.history.cardio.length * 50;
-        rp += store.state.history.bodyweight.length * 20;
+        rp += store.state.history.bodyweight.filter(b => b && parseFloat(b.weight) > 0).length * 20;
         store.state.history.nutrition.forEach(n => {
             if (n.cal > 0) rp += 50;
             if (n.waterLog) { const totalWater = n.waterLog.reduce((sum, entry) => sum + entry.amount, 0); rp += Math.floor(totalWater / 1000) * 15; }
@@ -1931,6 +1979,13 @@ const utils = {
         const month = parts[1] - 1;
         const daysElapsed = parts[2];
         const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const currentSeasonKey = `${year}-${String(month + 1).padStart(2, '0')}`;
+        // Automatically reset monthly season tracking on the 1st of each new month
+        if (store.state && store.state.settings && store.state.settings.lastRankSeasonMonth !== currentSeasonKey) {
+            store.state.settings.lastRankSeasonMonth = currentSeasonKey;
+            store.state.settings.lastSeenRankLadderIdx = 0;
+            store.save();
+        }
         const activeRoutine = utils.getActiveRoutine();
         let rp = 0;
         let consistentDays = 0;
@@ -1963,7 +2018,7 @@ const utils = {
                 dayStrength = 1;
                 strengthSessions++;
             }
-            const hasBw = utils.getActionPlanItemSuccess(dStr, 'weight', store.state.history.bodyweight.some(w => utils.getLocalISODate(w.date) === dStr));
+            const hasBw = utils.getActionPlanItemSuccess(dStr, 'weight', store.state.history.bodyweight.some(w => w && parseFloat(w.weight) > 0 && utils.getLocalISODate(w.date) === dStr));
             if (hasBw) bwDays++;
             const nut = store.state.history.nutrition.find(n => utils.getLocalISODate(n.date) === dStr);
             const totalWDay = (nut && nut.waterLog) ? nut.waterLog.reduce((s, e) => s + e.amount, 0) : 0;
@@ -1990,8 +2045,10 @@ const utils = {
             if (workoutRequirementMet) dayPillarsMet++;
             if (hasNut) dayPillarsMet++;
             if (hasBw) dayPillarsMet++;
-            const isDayConsistent = (dayPillarsMet >= 2) || (dayStrength > 0) || skippedRestLogged;
-            if (isDayConsistent) consistentDays++;
+            // Monthly Logging Completion Rate: counts any day in the month where the user actively logged data
+            // (Workout, Rest Day, Activity/Cardio, Nutrition/Water, Bodyweight, or Challenge Goal)
+            const isDayLogged = (dayStrength > 0) || (dayAct > 0) || skippedRestLogged || hasNut || hasBw || hasCardio || (dayChalMet > 0);
+            if (isDayLogged) consistentDays++;
             let dayRP = (dayStrength * 85) + (dayAct * 35) + (hasNut ? 35 : 0) + (hasBw ? 20 : 0) + (hasCardio ? 25 : 0) + (dayWaterL * 8) + (dayChalMet * 15);
             if (!isScheduledWorkoutDay && (hasNut || hasBw)) dayRP += 25;
             let reasons = [];
@@ -2002,7 +2059,7 @@ const utils = {
             if (hasBw) reasons.push(`Bodyweight`);
             if (!isScheduledWorkoutDay && (hasNut || hasBw)) reasons.push(`Rest Bonus`);
             if (dayNum < daysElapsed) {
-                if (dayPillarsMet === 0 && dayStrength === 0 && dayAct === 0 && !skippedRestLogged) {
+                if (!isDayLogged) {
                     dayRP -= 65;
                     reasons.push(`Missed Day Decay`);
                 } else if (isScheduledWorkoutDay && !workoutRequirementMet) {
@@ -2025,7 +2082,9 @@ const utils = {
         }
         const hyper = utils.getWeeklyHypertrophyStatus();
         rp += Math.round(hyper.hypertrophyRP * 0.5);
-        const consistencyPct = daysElapsed > 0 ? Math.round((consistentDays / daysElapsed) * 100) : 100;
+        // Monthly Logging Completion Rate (adjusts dynamically to the number of days in the month & elapsed days, resets on the 1st)
+        const requiredConsistentDaysForMonth = Math.ceil(daysInMonth * 0.90);
+        const consistencyPct = daysElapsed > 0 ? Math.min(100, Math.round((consistentDays / daysElapsed) * 100)) : 100;
         const monthName = new Date(year, month, 15).toLocaleDateString('en-GB', { month: 'long' });
         return {
             rp,
@@ -2033,6 +2092,7 @@ const utils = {
             consistentDays,
             daysElapsed,
             daysInMonth,
+            requiredConsistentDaysForMonth,
             monthName,
             strengthSessions,
             targetStrengthElapsed: Math.max(1, targetStrengthElapsed),
@@ -2063,8 +2123,8 @@ const utils = {
         const categories = [
             {
                 id: 'consistency',
-                title: `${m.monthName} Consistency Gate`,
-                subtitle: '90%+ monthly tracked consistency required to unlock Champion Rank',
+                title: `${m.monthName} Logging Completion (${m.daysInMonth}d Month)`,
+                subtitle: `90%+ monthly logging rate (${m.requiredConsistentDaysForMonth}/${m.daysInMonth} days) required for Champion • Resets 1st of month`,
                 icon: 'fa-calendar-check',
                 current: m.consistentDays,
                 total: m.daysElapsed,
@@ -2156,7 +2216,7 @@ const utils = {
             ladderIdx: 35,
             rankIdx: 7,
             name: 'Champion',
-            division: '',
+            division: '★',
             fullName: 'Champion',
             color: RANK_COLORS[7],
             minRP: 35 * stepRP,
@@ -2164,6 +2224,7 @@ const utils = {
         });
         let ladderIdx = Math.min(35, Math.floor(rp / stepRP));
         let championLockedByConsistency = false;
+        // Champion unlocks at 2450+ RP (35 * 70) when Monthly Logging Completion Rate is >= 90%
         if (ladderIdx === 35 && m.consistencyPct < 90) {
             ladderIdx = 34;
             championLockedByConsistency = true;
@@ -2176,16 +2237,20 @@ const utils = {
             store.state.settings.highestRankName = curr.fullName;
             store.save();
         }
-        let rpInDiv = rp - curr.minRP;
+        let rpInDiv = Math.max(0, rp - curr.minRP);
         let divProgress = 0;
         let rpNeededForNext = 0;
-        if (ladderIdx === 35 || championLockedByConsistency) {
+        if (ladderIdx === 35) {
+            divProgress = 100;
+            rpNeededForNext = 0;
+        } else if (championLockedByConsistency) {
             divProgress = 100;
             rpNeededForNext = 0;
         } else {
             divProgress = Math.min(100, Math.max(0, (rpInDiv / stepRP) * 100));
             rpNeededForNext = Math.max(0, curr.maxRP - rp);
         }
+        const glowClass = curr.rankIdx >= 7 ? 'rank-glow-7' : (curr.rankIdx === 6 ? 'rank-glow-6' : (curr.rankIdx === 5 ? 'rank-glow-5' : ''));
         return {
             name: curr.name,
             division: curr.division,
@@ -2193,6 +2258,8 @@ const utils = {
             color: curr.color,
             rankIdx: curr.rankIdx,
             ladderIdx: ladderIdx,
+            glowClass: glowClass,
+            isGlowingRank: curr.rankIdx >= 5,
             progress: divProgress,
             rpInDiv: rpInDiv,
             maxDivRP: stepRP,
@@ -2204,6 +2271,9 @@ const utils = {
             isMax: ladderIdx === 35,
             totalRP: rp,
             monthName: m.monthName,
+            daysInMonth: m.daysInMonth,
+            daysElapsed: m.daysElapsed,
+            consistentDays: m.consistentDays,
             consistencyPct: m.consistencyPct,
             dailyDeltaToday: m.dailyDeltaToday,
             rpHistoryLog: m.rpHistoryLog || [],
@@ -2213,9 +2283,11 @@ const utils = {
     renderRankCrestSVG: (color, division, scale = 1, isCurrent = false) => {
         const w = Math.round(78 * scale);
         const h = Math.round(90 * scale);
-        const glow = isCurrent ? `filter: drop-shadow(0 0 16px ${color}90);` : `opacity: 0.82;`;
+        const isHighTierColor = ['#2fa869', '#00e5ff', '#ff2d85'].includes((color || '').toLowerCase());
+        const glow = isCurrent ? `filter: drop-shadow(0 0 ${isHighTierColor ? '22px' : '16px'} ${color});` : `opacity: 0.82;`;
+        const flashClass = (isCurrent && isHighTierColor) ? 'rank-crest-flash' : '';
         const divText = division || '★';
-        return `<svg viewBox="0 0 100 115" width="${w}" height="${h}" style="${glow} overflow:visible; display:inline-block;">
+        return `<svg class="${flashClass}" viewBox="0 0 100 115" width="${w}" height="${h}" style="color:${color}; ${glow} overflow:visible; display:inline-block;">
             <path d="M16 20 L84 20 L84 26 L16 26 Z" fill="#cfd6df" />
             <polygon points="50,2 54,12 65,12 56,18 60,28 50,22 40,28 44,18 35,12 46,12" fill="#ffffff" stroke="${color}" stroke-width="2"/>
             <path d="M22 26 L78 26 L78 82 L50 104 L22 82 Z" fill="${color}" fill-opacity="0.28" stroke="${color}" stroke-width="3"/>
@@ -2535,6 +2607,10 @@ const utils = {
         </div>`;
     }
 };
+/* ============================================================================
+   IRONTRACK OS — FULL UPDATED CODE (SEGMENT 2B: COMPLETE `workoutEngine` OBJECT)
+   Paste this directly below `};` of `const utils` from Segment 2A.
+   ============================================================================ */
 const workoutEngine = {
     activeWorkout: null, timerInterval: null, secondsElapsed: 0, workoutStartTimestamp: null,
     restTimerInterval: null, restSecondsRemaining: 0, restTargetTimestamp: null,
@@ -3207,15 +3283,15 @@ const workoutEngine = {
     }
 };
 /* ============================================================================
-   IRONTRACK OS — FULL UPDATED CODE (PART 3 OF 4)
-   Paste this directly below `workoutEngine` (contains the complete `views` object)
+   IRONTRACK OS — FULL UPDATED CODE (SEGMENT 3 OF 4: COMPLETE `views` OBJECT)
+   Paste this directly below `};` of `const workoutEngine` from Segment 2B.
    ============================================================================ */
 const views = {
     renderHome() {
         const todayStr = utils.getLocalISODate(new Date());
         const today = new Date();
         const prog = utils.getTodayProgram();
-        const bwEntry = store.state.history.bodyweight.find(e => utils.getLocalISODate(e.date) === todayStr);
+        const bwEntry = store.state.history.bodyweight.find(e => e && parseFloat(e.weight) > 0 && utils.getLocalISODate(e.date) === todayStr);
         const bwAuto = !!bwEntry;
         const bwLogged = utils.getActionPlanItemSuccess(todayStr, 'weight', bwAuto);
         const nutEntry = store.state.history.nutrition.find(e => utils.getLocalISODate(e.date) === todayStr);
@@ -3259,21 +3335,25 @@ const views = {
             </div>`;
         }
         if (store.state.settings.features.showRankBanner) {
-            const nextLabel = rank.isMax ? 'MAX RANK' : `${rank.rpNeededForNext} RP to ${rank.nextRank ? rank.nextRank.fullName : 'Next'}`;
+            const nextLabel = rank.isMax
+                ? `CHAMPION • ${rank.consistencyPct}% Monthly Rate`
+                : (rank.championLockedByHypertrophy
+                    ? `Need 90% Monthly Rate (${rank.consistencyPct}%)`
+                    : `${rank.rpNeededForNext} RP to ${rank.nextRank ? rank.nextRank.fullName : 'Next'}`);
             html += `
-            <div class="card" onclick="app.openRankModal()" style="cursor:pointer; padding:16px 14px 14px 14px; position:relative; overflow:hidden; background: linear-gradient(135deg, rgba(16,22,28,0.94) 0%, rgba(28,24,18,0.92) 60%, ${rank.color}28 100%); border: 2px solid ${rank.color}; box-shadow: 0 0 24px ${rank.color}35, inset 0 0 20px ${rank.color}15; border-radius: 18px;">
-                <div style="position:absolute; right:-18px; top:-14px; opacity:0.14; pointer-events:none; transform: scale(1.65) rotate(6deg);">
+            <div class="card ${rank.glowClass || ''}" onclick="app.openRankModal()" style="cursor:pointer; padding:16px 14px 14px 14px; position:relative; overflow:hidden; background: linear-gradient(135deg, rgba(16,22,28,0.94) 0%, rgba(28,24,18,0.92) 55%, ${rank.color}38 100%); border: 2px solid ${rank.color}; box-shadow: 0 0 24px ${rank.color}40, inset 0 0 20px ${rank.color}18; border-radius: 18px;">
+                <div style="position:absolute; right:-18px; top:-14px; opacity:0.16; pointer-events:none; transform: scale(1.65) rotate(6deg);">
                     ${utils.renderRankCrestSVG(rank.color, rank.division, 1.0, false)}
                 </div>
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; position:relative; z-index:2;">
                     <div style="flex:1; min-width:0;">
-                        <div style="font-size:10px; font-weight:900; text-transform:uppercase; color:${rank.color}; letter-spacing:0.6px; line-height:1.25; white-space:normal;">WEEKLY RANKED STATUS • TAP FOR BREAKDOWN</div>
-                        <div style="font-size:clamp(19px, 5.4vw, 25px); font-weight:900; color:#ffffff; letter-spacing:0.4px; margin-top:3px; text-transform:uppercase; text-shadow: 0 2px 12px rgba(0,0,0,0.6); line-height:1.15; white-space:normal; word-break:keep-all;">${rank.fullName}</div>
+                        <div style="font-size:10px; font-weight:900; text-transform:uppercase; color:${rank.color}; letter-spacing:0.6px; line-height:1.25; white-space:normal;">${rank.monthName.toUpperCase()} RANKED • ${rank.consistencyPct}% LOGGED • TAP FOR BREAKDOWN</div>
+                        <div style="font-size:clamp(19px, 5.4vw, 25px); font-weight:900; color:${rank.isMax ? rank.color : '#ffffff'}; letter-spacing:0.4px; margin-top:3px; text-transform:uppercase; text-shadow: 0 0 ${rank.isGlowingRank ? '16px ' + rank.color : '12px rgba(0,0,0,0.6)'}; line-height:1.15; white-space:normal; word-break:keep-all;">${rank.fullName}</div>
                     </div>
                     <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
                         <div style="text-align:right;">
                             <div style="font-size:21px; font-weight:900; color:${rank.color}; line-height:1;">${rank.totalRP} <span style="font-size:11px; font-weight:800; color:var(--text-secondary);">RP</span></div>
-                            <div style="font-size:10.5px; color:var(--text-secondary); margin-top:3px; max-width:105px; line-height:1.2; white-space:normal;">${nextLabel}</div>
+                            <div style="font-size:10.5px; color:var(--text-secondary); margin-top:3px; max-width:115px; line-height:1.2; white-space:normal;">${nextLabel}</div>
                         </div>
                         <div style="flex-shrink:0;">
                             ${utils.renderRankCrestSVG(rank.color, rank.division, 0.72, true)}
@@ -3281,7 +3361,7 @@ const views = {
                     </div>
                 </div>
                 <div class="progress-bg" style="height:9px; margin-top:12px; background:rgba(0,0,0,0.55); border-color:rgba(255,255,255,0.12); position:relative; z-index:2;">
-                    <div class="progress-fill" style="width:${rank.progress}%; background:${rank.color}; box-shadow: 0 0 12px ${rank.color};"></div>
+                    <div class="progress-fill" style="width:${rank.progress}%; background:${rank.color}; box-shadow: 0 0 14px ${rank.color};"></div>
                 </div>
             </div>`;
         }
@@ -3377,7 +3457,7 @@ const views = {
                 const isToday = dIso === todayStr;
                 const wDoneDay = store.state.history.workouts.some(w => utils.getLocalISODate(w.date) === dIso);
                 const nDoneDay = store.state.history.nutrition.some(n => utils.getLocalISODate(n.date) === dIso && n.cal > 0);
-                const bDoneDay = store.state.history.bodyweight.some(b => utils.getLocalISODate(b.date) === dIso);
+                const bDoneDay = store.state.history.bodyweight.some(b => b && parseFloat(b.weight) > 0 && utils.getLocalISODate(b.date) === dIso);
                 const isDone = wDoneDay || (nDoneDay && bDoneDay);
                 html += `
                 <div>
@@ -3581,18 +3661,20 @@ const views = {
         const hyper = utils.getWeeklyHypertrophyStatus();
         const daysLimit = range === 'ALL' ? 0 : parseInt(range);
         const cutoff = daysLimit ? (Date.now() - daysLimit * 86400000) : 0;
-        const sortedBwAll = [...store.state.history.bodyweight].sort((a, b) => new Date(a.date) - new Date(b.date));
+        const sortedBwAll = [...store.state.history.bodyweight]
+            .filter(b => b && !isNaN(parseFloat(b.weight)) && parseFloat(b.weight) > 0)
+            .sort((a, b) => new Date(a.date) - new Date(b.date));
         const recent7Bw = sortedBwAll.slice(-7);
         const avg7d = recent7Bw.length > 0
-            ? (recent7Bw.reduce((s, e) => s + e.weight, 0) / recent7Bw.length).toFixed(1)
-            : (store.state.user.currentWeight || 90).toFixed(1);
+            ? (recent7Bw.reduce((s, e) => s + parseFloat(e.weight), 0) / recent7Bw.length).toFixed(1)
+            : (parseFloat(store.state.user.currentWeight) || 90).toFixed(1);
         const periodBw = sortedBwAll.filter(b => !cutoff || new Date(b.date).getTime() >= cutoff);
-        const periodSma = utils.calculateSMA(periodBw.map(b => ({ x: new Date(b.date).getTime(), y: b.weight })), 7);
+        const periodSma = utils.calculateSMA(periodBw.map(b => ({ x: new Date(b.date).getTime(), y: parseFloat(b.weight) })), 7);
         let trendDiff = 0;
         if (periodSma.length >= 2) {
             trendDiff = periodSma[periodSma.length - 1].y - periodSma[0].y;
         } else if (periodBw.length >= 2) {
-            trendDiff = periodBw[periodBw.length - 1].weight - periodBw[0].weight;
+            trendDiff = parseFloat(periodBw[periodBw.length - 1].weight) - parseFloat(periodBw[0].weight);
         }
         const trendSign = trendDiff > 0 ? '+' : '';
         const goalLabelCap = bwGoal.charAt(0).toUpperCase() + bwGoal.slice(1);
@@ -3930,7 +4012,7 @@ const views = {
         const unit = utils.unitLabel();
         const tab = app.manageSubTab || 'overview';
         const allWorkouts = [...store.state.history.workouts].sort((a,b) => new Date(b.date) - new Date(a.date));
-        const allBw = [...store.state.history.bodyweight].sort((a,b) => new Date(b.date) - new Date(a.date));
+        const allBw = [...store.state.history.bodyweight].filter(b => b && !isNaN(parseFloat(b.weight)) && parseFloat(b.weight) > 0).sort((a,b) => new Date(b.date) - new Date(a.date));
         const allNut = [...store.state.history.nutrition].filter(n => n && (n.cal > 0 || (n.loggedMeals && n.loggedMeals.length > 0) || (n.waterLog && n.waterLog.length > 0) || n.customTargets)).sort((a,b) => utils.getLocalISODate(b.date).localeCompare(utils.getLocalISODate(a.date)));
         const groupedEx = utils.getGroupedExercises();
         const lvl = utils.getAccountLevelData();
@@ -4153,9 +4235,8 @@ const views = {
     }
 };
 /* ============================================================================
-   IRONTRACK OS — FULL UPDATED CODE (PART 4A)
-   Paste this directly below `views` (First half of `app`: Navigation, Modals,
-   Calendar, .FIT/CSV handlers, Routine Editor, and Analytics Charts)
+   IRONTRACK OS — FULL UPDATED CODE (SEGMENT 4A: FIRST HALF OF `app`)
+   Paste this directly below `};` of `const views` from Segment 3.
    ============================================================================ */
 const app = {
     currentPage: 'home',
@@ -4763,30 +4844,32 @@ const app = {
                 <div class="truncate-text" style="font-size:11px; font-weight:800; color:${rank.nextRank.color}; margin-top:4px;">${rank.nextRank.fullName}</div>
                 <div style="font-size:10px; color:var(--text-secondary);">${rank.nextRank.minRP} RP</div>
                </div>`
-            : `<div style="opacity:0.85; font-size:11px; font-weight:900; color:${rank.color}; padding-bottom:24px;">MAX TIER<br>CHAMPION</div>`;
+            : `<div style="opacity:0.95; font-size:11px; font-weight:900; color:${rank.color}; padding-bottom:24px; text-shadow:0 0 12px ${rank.color};">MAX TIER<br>CHAMPION</div>`;
         const reqText = rank.isMax
-            ? 'CHAMPION RANK UNLOCKED'
-            : `${rank.rpNeededForNext} RP TO ${rank.nextRank ? rank.nextRank.fullName.toUpperCase() : 'NEXT RANK'}`;
+            ? `CHAMPION RANK UNLOCKED (${rank.consistencyPct}% MONTHLY LOGGING)`
+            : (rank.championLockedByHypertrophy
+                ? `CHAMPION GATE: NEED 90%+ MONTHLY LOGGING (CURRENTLY ${rank.consistencyPct}%)`
+                : `${rank.rpNeededForNext} RP TO ${rank.nextRank ? rank.nextRank.fullName.toUpperCase() : 'NEXT RANK'}`);
         let html = `
             <div class="workout-header-sticky">
                 <button type="button" class="btn btn-sm" style="width:auto;" onclick="document.getElementById('rank-modal').style.display='none'">Close</button>
                 <div style="text-align:center; min-width:0; flex:1;">
-                    <div style="font-size:10px; color:var(--text-secondary); font-weight:800; text-transform:uppercase;">${rank.monthName} Season Ladder</div>
-                    <div style="font-weight:900; font-size:16px;">WEEKLY RANKED</div>
+                    <div style="font-size:10px; color:var(--text-secondary); font-weight:800; text-transform:uppercase;">${rank.monthName} Season Ladder (Resets 1st of Month)</div>
+                    <div style="font-weight:900; font-size:16px;">MONTHLY RANKED</div>
                 </div>
                 <div style="width:60px;"></div>
             </div>
             <div style="padding:16px; overflow-y:auto; flex:1; padding-bottom:90px;">
-                <div class="r6-stage-card" style="border:2px solid ${rank.color}; box-shadow: 0 0 28px ${rank.color}30;">
+                <div class="r6-stage-card ${rank.glowClass || ''}" style="border:2px solid ${rank.color}; box-shadow: 0 0 28px ${rank.color}38;">
                     <div style="text-align:center; margin-bottom:14px;">
-                        <span style="font-size:11px; font-weight:900; letter-spacing:1.2px; text-transform:uppercase; color:${rank.color};">CURRENT STANDING • ${rank.totalRP} TOTAL RP</span>
+                        <span style="font-size:11px; font-weight:900; letter-spacing:1.2px; text-transform:uppercase; color:${rank.color};">CURRENT STANDING • ${rank.totalRP} TOTAL RP • ${rank.consistentDays}/${rank.daysElapsed} DAYS LOGGED (${rank.consistencyPct}%)</span>
                     </div>
                     <div class="r6-rank-trio">
                         ${prevCrest}
                         <div>
                             ${utils.renderRankCrestSVG(rank.color, rank.division, 1.12, true)}
-                            <div style="font-size:24px; font-weight:900; color:#ffffff; margin-top:6px; text-transform:uppercase; letter-spacing:0.5px;">${rank.fullName}</div>
-                            <div style="font-size:13px; font-weight:800; color:${rank.color};">${rank.rpInDiv} / ${rank.maxDivRP} Division RP</div>
+                            <div style="font-size:24px; font-weight:900; color:${rank.isMax ? rank.color : '#ffffff'}; margin-top:6px; text-transform:uppercase; letter-spacing:0.5px; text-shadow: 0 0 ${rank.isGlowingRank ? '16px ' + rank.color : '8px rgba(0,0,0,0.5)'};">${rank.fullName}</div>
+                            <div style="font-size:13px; font-weight:800; color:${rank.color};">${rank.isMax ? `${rank.totalRP} RP (2450+ Champion Tier)` : `${rank.rpInDiv} / ${rank.maxDivRP} Division RP`}</div>
                         </div>
                         ${nextCrest}
                     </div>
@@ -4795,14 +4878,14 @@ const app = {
                         <div class="r6-line-spark" style="left:${rank.progress}%;"></div>
                     </div>
                     <div style="text-align:center;">
-                        <div class="r6-req-pill"><span>${reqText}</span></div>
+                        <div class="r6-req-pill" style="${rank.isMax ? `background:${rank.color}; box-shadow:0 0 16px ${rank.color};` : ''}"><span>${reqText}</span></div>
                     </div>
-                    ${rank.championLockedByHypertrophy ? `<div style="margin-top:14px; padding:8px 12px; border-radius:8px; background:var(--warning-dim); color:var(--warning); font-size:12px; font-weight:bold; text-align:center;">Champion Gate: Reach 90%+ Monthly Consistency (Currently ${rank.consistencyPct}%) to unlock Champion!</div>` : ''}
+                    ${rank.championLockedByHypertrophy ? `<div style="margin-top:14px; padding:8px 12px; border-radius:8px; background:var(--warning-dim); color:var(--warning); font-size:12px; font-weight:bold; text-align:center;">Champion Gate: Reach a 90%+ Monthly Logging Completion Rate across ${rank.monthName} (Currently ${rank.consistencyPct}% — ${rank.consistentDays}/${rank.daysElapsed} days) to unlock Pink Champion!</div>` : ''}
                 </div>
                 <div class="card" style="padding:16px;">
                     <div class="flex-between" style="margin-bottom:10px;">
                         <h3 style="margin:0; font-size:15px; color:var(--accent-color);"><i class="fas fa-clock-rotate-left"></i> HISTORICAL DAILY RP GAIN / LOSS</h3>
-                        <span style="font-size:11px; color:var(--text-secondary);">${rank.monthName}</span>
+                        <span style="font-size:11px; color:var(--text-secondary);">${rank.monthName} (${rank.daysInMonth}d)</span>
                     </div>
                     <div style="max-height:220px; overflow-y:auto; padding-right:4px;">
                         ${rank.rpHistoryLog.length === 0 ? `<div class="text-muted">No daily RP history yet this month.</div>` : rank.rpHistoryLog.map(item => {
@@ -4975,7 +5058,7 @@ const app = {
     promptQuickBodyweight() {
         const unit = utils.unitLabel();
         const todayStr = utils.getLocalISODate(new Date());
-        const existing = store.state.history.bodyweight.find(e => utils.getLocalISODate(e.date) === todayStr);
+        const existing = store.state.history.bodyweight.find(e => e && parseFloat(e.weight) > 0 && utils.getLocalISODate(e.date) === todayStr);
         const defVal = existing ? existing.weight : (store.state.user.currentWeight || 90);
         const val = prompt(`Log Today's Morning Bodyweight (${unit}):`, defVal);
         if (val === null) return;
@@ -5292,7 +5375,8 @@ const app = {
         const bwCtx = document.getElementById('bwChart');
         if (bwCtx && window.Chart) {
             const bwRaw = store.state.history.bodyweight
-                .map(b => ({ x: utils.isoDateToLocalNoonMs(b.date), y: b.weight }))
+                .filter(b => b && !isNaN(parseFloat(b.weight)) && parseFloat(b.weight) > 0)
+                .map(b => ({ x: utils.isoDateToLocalNoonMs(b.date), y: parseFloat(b.weight) }))
                 .filter(p => !cutoff || p.x >= cutoff)
                 .sort((a, b) => a.x - b.x);
             const bwSma = utils.calculateSMA(bwRaw, 7);
@@ -5393,9 +5477,9 @@ const app = {
         }
     },
     /* ============================================================================
-       IRONTRACK OS — FULL UPDATED CODE (PART 4B - FINAL BLOCK)
-       Paste this directly below `initCharts() { ... },` from Part 4A.
-       Contains the fixed Nutrition & Calendar-Day Meal System, Custom Meal Builder,
+       IRONTRACK OS — FULL UPDATED CODE (SEGMENT 4B - FINAL BLOCK)
+       Paste this directly below `initCharts() { ... },` from Segment 4A.
+       Contains the Nutrition & Calendar-Day Meal System, Custom Meal Builder,
        Action Plan Overrides, Timezone-Driven Settings Modal, and closing HTML tags.
        ============================================================================ */
     getOrCreateNutritionDay(dateStr) {
