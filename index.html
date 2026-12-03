@@ -6389,6 +6389,12 @@ const app = {
     }
 };
 window.addEventListener('DOMContentLoaded', () => app.init());
+
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW registration failed:', err));
+    });
+}
 </script>
 <input type="file" id="progress-photo-input" accept="image/*" style="display:none;" onchange="app.handleProgressPhotoUpload(event)">
 <input type="file" id="fit-file-input" accept=".fit" style="display:none;" onchange="app.handleWorkoutFileUpload(event, 'fit')">
