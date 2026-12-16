@@ -1,6 +1,5 @@
 <!-- ============================================================================
-     IRONTRACK OS — FULL UPDATED CODE (PART 1 OF 4)
-     Top of file: <!DOCTYPE html> through const store & const utils
+     IRONTRACK OS — FULL UPDATED CODE (PART 1 OF 4: HTML, CSS, CONSTANTS, `store` & `utils`)
      ============================================================================ -->
 <!DOCTYPE html>
 <html lang="en">
@@ -32,8 +31,11 @@
             --font-family: "Georgia", "Times New Roman", serif;
             --safe-bottom: env(safe-area-inset-bottom, 20px); --safe-top: env(safe-area-inset-top, 24px);
         }
-        [data-theme="olympus"] h1, [data-theme="olympus"] h2, [data-theme="olympus"] h3 { letter-spacing: 0.5px; text-transform: uppercase; color: var(--accent-color); }
+        [data-theme="olympus"] h1, [data-theme="olympus"] h2, [data-theme="olympus"] h3 {
+            letter-spacing: 0.5px; text-transform: uppercase; color: var(--accent-color);
+        }
         [data-theme="olympus"] .card { box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+
         /* DARK MODE THEME */
         [data-theme="dark"] {
             --bg-color: #0b0b0f; --surface-color: #16161e; --surface-elevated: #22222e;
@@ -53,6 +55,7 @@
             --app-backdrop: radial-gradient(circle at 50% 0%, #1c1c28 0%, #0b0b0f 80%);
             --card-radius: 16px; --card-border: 1px solid var(--border);
         }
+
         /* LIGHT MODE THEME */
         [data-theme="light"] {
             --bg-color: #f2f4f8; --surface-color: #ffffff; --surface-elevated: #eef1f6;
@@ -72,12 +75,11 @@
             --app-backdrop: radial-gradient(circle at 50% 0%, #ffffff 0%, #f2f4f8 85%);
             --card-radius: 16px; --card-border: 1px solid var(--border);
         }
-        [data-theme="light"] .card, [data-theme="light"] .nut-ring-card, [data-theme="light"] .nut-meal-tile, [data-theme="light"] .weekly-plan-list, [data-theme="light"] .routine-folder-card {
+        [data-theme="light"] .card, [data-theme="light"] .nut-ring-card, [data-theme="light"] .nut-meal-tile,
+        [data-theme="light"] .weekly-plan-list, [data-theme="light"] .routine-folder-card {
             box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
         }
-        [data-theme="light"] .week-day-circle {
-            background: #e2e8f0; border-color: #cbd5e1;
-        }
+        [data-theme="light"] .week-day-circle { background: #e2e8f0; border-color: #cbd5e1; }
         [data-theme="light"] .week-day-circle.done {
             background: var(--accent-color); color: #ffffff; border-color: var(--accent-color);
             box-shadow: 0 0 10px rgba(224, 49, 38, 0.3);
@@ -86,30 +88,50 @@
         [data-theme="light"] .routine-folder-body {
             background: #ffffff; border-color: #e2e8f0; box-shadow: 0 -4px 10px rgba(15, 23, 42, 0.05);
         }
+
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
         body {
-            background: var(--app-backdrop); background-color: var(--bg-color); background-size: cover; background-position: center; background-attachment: fixed;
+            background: var(--app-backdrop); background-color: var(--bg-color); background-size: cover;
+            background-position: center; background-attachment: fixed;
             color: var(--text-primary); font-family: var(--font-family); line-height: 1.5;
             position: fixed; top: 0; left: 0; right: 0; bottom: 0;
             display: flex; flex-direction: column; overflow: hidden; width: 100vw;
             transition: background 0.4s ease, color 0.4s ease, font-family 0.4s ease;
         }
-        #app-container { display: flex; flex-direction: column; height: 100%; width: 100%; max-width: 800px; margin: 0 auto; position: relative; overflow: hidden; }
-        #main-content { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; padding-left: 16px; padding-right: 16px; padding-bottom: calc(100px + var(--safe-bottom)); }
-        /* Dynamic Streak Fire CSS - iPhone Header Fitted */
+        #app-container {
+            display: flex; flex-direction: column; height: 100%; width: 100%;
+            max-width: 800px; margin: 0 auto; position: relative; overflow: hidden;
+        }
+        #main-content {
+            flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden;
+            -webkit-overflow-scrolling: touch; padding-left: 16px; padding-right: 16px;
+            padding-bottom: calc(100px + var(--safe-bottom));
+        }
+
+        /* Dynamic Streak Fire CSS */
         .streak-flame {
             display: inline-flex; align-items: center; justify-content: center;
             border-radius: 20px; padding: 5px 10px; font-weight: 900;
-            font-size: 13px; gap: 4px; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            font-style:italic; white-space: nowrap; cursor: pointer; flex-shrink: 0;
+            font-size: 13px; gap: 4px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-style: italic; white-space: nowrap; cursor: pointer; flex-shrink: 0;
         }
         .streak-tier-1 { color: #ffd700; background: rgba(255, 215, 0, 0.1); border: 1px solid #ffd700; box-shadow: 0 0 10px rgba(255, 215, 0, 0.2); }
         .streak-tier-2 { color: #ff9500; background: rgba(255, 149, 0, 0.15); border: 1px solid #ff9500; box-shadow: 0 0 15px rgba(255, 149, 0, 0.3); }
         .streak-tier-3 { color: #ff3b30; background: rgba(255, 59, 48, 0.15); border: 1px solid #ff3b30; box-shadow: 0 0 20px rgba(255, 59, 48, 0.4); animation: pulseTier3 2s infinite; }
         .streak-tier-4 { color: #d600ff; background: rgba(214, 0, 255, 0.15); border: 1px solid #d600ff; box-shadow: 0 0 25px rgba(214, 0, 255, 0.6); animation: pulseTier4 1.5s infinite; text-shadow: 0 0 5px #d600ff; }
-        @keyframes pulseTier3 { 0% { box-shadow: 0 0 15px rgba(255,59,48,0.3); } 50% { box-shadow: 0 0 25px rgba(255,59,48,0.6); } 100% { box-shadow: 0 0 15px rgba(255,59,48,0.3); } }
-        @keyframes pulseTier4 { 0% { box-shadow: 0 0 20px rgba(214,0,255,0.4); } 50% { box-shadow: 0 0 35px rgba(214,0,255,0.8); } 100% { box-shadow: 0 0 20px rgba(214,0,255,0.4); } }
-        /* Dynamic Account Level CSS - iPhone Header Fitted */
+        @keyframes pulseTier3 {
+            0% { box-shadow: 0 0 15px rgba(255,59,48,0.3); }
+            50% { box-shadow: 0 0 25px rgba(255,59,48,0.6); }
+            100% { box-shadow: 0 0 15px rgba(255,59,48,0.3); }
+        }
+        @keyframes pulseTier4 {
+            0% { box-shadow: 0 0 20px rgba(214,0,255,0.4); }
+            50% { box-shadow: 0 0 35px rgba(214,0,255,0.8); }
+            100% { box-shadow: 0 0 20px rgba(214,0,255,0.4); }
+        }
+
+        /* Dynamic Account Level CSS */
         .level-badge {
             display: inline-flex; align-items: center; justify-content: center;
             border-radius: 20px; padding: 5px 10px; font-weight: 900;
@@ -124,7 +146,7 @@
         .lvl-tier-5 { background: linear-gradient(135deg, #2fa869, #155734); box-shadow: 0 0 20px rgba(47,168,105,0.7); color: #d1ffe6; animation: pulseRankEmerald 2s infinite; }
         .lvl-tier-6 { background: linear-gradient(135deg, #00e5ff, #007685); box-shadow: 0 0 25px rgba(0,229,255,0.8); color: #e0fdff; animation: pulseRankDiamond 1.7s infinite; }
         .lvl-tier-7 { background: linear-gradient(135deg, #ff2d85, #7a0040); box-shadow: 0 0 30px rgba(255,45,133,0.9); color: #ffe0f0; animation: pulseRankChampion 1.35s infinite; }
-        /* Emerald, Diamond & Champion Rank Flashing / Glowing Effects */
+
         @keyframes pulseRankEmerald {
             0%, 100% { box-shadow: 0 0 16px rgba(47, 168, 105, 0.35), inset 0 0 14px rgba(47, 168, 105, 0.15); border-color: #2fa869; }
             50% { box-shadow: 0 0 34px rgba(47, 168, 105, 0.85), 0 0 12px #52ff9f, inset 0 0 26px rgba(47, 168, 105, 0.35); border-color: #7dffb8; }
@@ -145,19 +167,49 @@
         .rank-glow-6 { animation: pulseRankDiamond 1.7s infinite !important; }
         .rank-glow-7 { animation: pulseRankChampion 1.35s infinite !important; }
         .rank-crest-flash { animation: crestFlashGlow 1.6s infinite ease-in-out; }
+
         h1, h2, h3, h4 { font-weight: 700; margin-bottom: 12px; }
         h1 { font-size: 24px; letter-spacing: -0.5px; margin: 0; line-height: 1.15; }
-        h2 { font-size: 20px; color: var(--text-primary); } h3 { font-size: 16px; color: var(--text-secondary); }
-        .text-muted { color: var(--text-secondary); font-size: 14px; } .text-accent { color: var(--accent-color); } .text-success { color: var(--success); } .text-info { color: var(--info); } .text-warning { color: var(--warning); } .text-pending { color: var(--pending); }
+        h2 { font-size: 20px; color: var(--text-primary); }
+        h3 { font-size: 16px; color: var(--text-secondary); }
+        .text-muted { color: var(--text-secondary); font-size: 14px; }
+        .text-accent { color: var(--accent-color); }
+        .text-success { color: var(--success); }
+        .text-info { color: var(--info); }
+        .text-warning { color: var(--warning); }
+        .text-pending { color: var(--pending); }
         .truncate-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; max-width: 100%; }
-        .card { background: var(--surface-color); border-radius: var(--card-radius); padding: 16px; margin-bottom: 16px; border: var(--card-border); box-shadow: 0 4px 12px rgba(0,0,0,0.2); transition: all 0.4s ease; max-width: 100%; overflow: hidden; }
-        .objective-row { display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--pending-dim); border: 2px solid var(--pending); border-radius: calc(var(--card-radius) - 4px); transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); cursor: pointer; margin-bottom: 8px; max-width: 100%; overflow: hidden; position: relative; }
+        .card {
+            background: var(--surface-color); border-radius: var(--card-radius); padding: 16px;
+            margin-bottom: 16px; border: var(--card-border); box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: all 0.4s ease; max-width: 100%; overflow: hidden;
+        }
+        .objective-row {
+            display: flex; align-items: center; gap: 12px; padding: 12px;
+            background: var(--pending-dim); border: 2px solid var(--pending);
+            border-radius: calc(var(--card-radius) - 4px);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer; margin-bottom: 8px; max-width: 100%; overflow: hidden; position: relative;
+        }
         .objective-row:active { transform: scale(0.97); }
-        .check-circle { width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%; border: 2px solid var(--pending); display: flex; align-items: center; justify-content: center; font-size: 14px; color: transparent; transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275); cursor: pointer; }
+        .check-circle {
+            width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%;
+            border: 2px solid var(--pending); display: flex; align-items: center;
+            justify-content: center; font-size: 14px; color: transparent;
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275); cursor: pointer;
+        }
         .objective-row.completed { border-color: var(--success); background: var(--success-dim); box-shadow: var(--success-glow); }
-        .objective-row.completed .check-circle { background: var(--success); border-color: var(--success); color: var(--bg-color); transform: scale(1.08); }
+        .objective-row.completed .check-circle {
+            background: var(--success); border-color: var(--success);
+            color: var(--bg-color); transform: scale(1.08);
+        }
         .objective-row.resume-pulse { animation: resumePulse 2s infinite; }
-        @keyframes resumePulse { 0% { box-shadow: 0 0 0 0 rgba(0, 122, 255, 0.4); } 70% { box-shadow: 0 0 0 10px rgba(0, 122, 255, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 122, 255, 0); } }
+        @keyframes resumePulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 122, 255, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(0, 122, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 122, 255, 0); }
+        }
+
         /* Satisfying Habit Micro-Animations & Floating XP Popups */
         @keyframes xpFloatUp {
             0% { opacity: 0; transform: translate(-50%, 10px) scale(0.75); }
@@ -192,6 +244,7 @@
             box-shadow: 0 0 12px var(--accent-dim); transition: transform 0.15s ease;
         }
         .thoughts-pill-btn:active { transform: scale(0.95); }
+
         .progress-bg { background: var(--surface-elevated); height: 12px; border-radius: 6px; overflow: hidden; margin-top: 8px; border: 1px solid var(--border); }
         .progress-fill { background: var(--accent-color); height: 100%; transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.4s ease; }
         .btn { background: var(--surface-elevated); color: var(--text-primary); border: 1px solid var(--border); padding: 14px 20px; border-radius: calc(var(--card-radius) - 4px); font-size: 16px; font-weight: 600; cursor: pointer; width: 100%; display: inline-flex; justify-content: center; align-items: center; gap: 8px; transition: transform 0.1s, opacity 0.1s, all 0.4s ease; font-family: var(--font-family); }
@@ -2535,7 +2588,8 @@ const utils = {
         else if (totalScore >= 65) { grade = 'B • SOLID'; color = '#4cd964'; }
         else if (totalScore >= 50) { grade = 'C • BUILDING'; color = 'var(--warning)'; }
         else { grade = 'D • OFF TARGET'; color = 'var(--pending)'; }
-        return {            totalScore,
+        return {
+            totalScore,
             grade,
             color,
             factors: [
@@ -4494,6 +4548,7 @@ const app = {
     selectedNutritionDate: null,
     activeMealWindow: 'Breakfast',
     mealSearchTab: null,
+    editingSavedMealId: null,
     chartInstances: {},
     draftRoutine: null,
     draftMealBuilder: null,
@@ -6177,7 +6232,6 @@ const app = {
         store.save();
         this.navigate(this.currentPage, true);
     },
-    /* COMPUTE COMMON / FREQUENTLY EATEN MEALS FOR SPECIFIC MEAL WINDOW (BREAKFAST, LUNCH, DINNER, SNACKS) */
     /* COMPUTE & PERSISTENTLY TRACK SAVED MEAL FREQUENCY PER MEAL WINDOW (BREAKFAST, LUNCH, DINNER, SNACKS) */
     getMealWindowCounts(sm) {
         const counts = { Breakfast: 0, Lunch: 0, Dinner: 0, Snacks: 0 };
@@ -6186,7 +6240,6 @@ const app = {
                 counts[w] = parseInt(sm.useCounts[w]) || 0;
             });
         }
-        // Also scan logged nutrition history so past logs are counted automatically
         const historyCounts = { Breakfast: 0, Lunch: 0, Dinner: 0, Snacks: 0 };
         const targetId = sm ? sm.id : null;
         const targetName = (sm && sm.name ? sm.name.trim().toLowerCase() : '');
@@ -6216,7 +6269,6 @@ const app = {
             sm._totalScore = allCounts.Breakfast + allCounts.Lunch + allCounts.Dinner + allCounts.Snacks;
             sm._isTaggedForWindow = Array.isArray(sm.mealTypes) && sm.mealTypes.some(t => t.toLowerCase() === wKey.toLowerCase());
         });
-        // Sort strictly so meals eaten most frequently for THIS specific meal window appear at the top!
         saved.sort((a, b) => {
             if (b._windowScore !== a._windowScore) return b._windowScore - a._windowScore;
             if (a._isTaggedForWindow !== b._isTaggedForWindow) return a._isTaggedForWindow ? -1 : 1;
@@ -6690,7 +6742,7 @@ const app = {
                     </div>
                     <div style="display:flex; gap:10px; flex-wrap:wrap;">
                         <button type="button" class="btn btn-primary" style="flex:1;" onclick="app.saveAndLogBuiltMeal('${dStr}', false)"><i class="fas fa-bookmark"></i> ${isEdit ? 'Save Updates' : 'Save to Library'}</button>
-                        <button type="button" class="btn btn-success" style="flex:1;" onclick="app.saveAndLogBuiltMeal('${dStr}', true)"><i class="fas fa-check"></i> ${isEdit ? `Save & Log to ${mType}` : `Save & Log to ${mType}`}</button>
+                        <button type="button" class="btn btn-success" style="flex:1;" onclick="app.saveAndLogBuiltMeal('${dStr}', true)"><i class="fas fa-check"></i> Save & Log to ${mType}</button>
                     </div>
                     ${isEdit ? `<button type="button" class="btn" style="margin-top:10px; background:var(--pending-dim); color:var(--pending); border:1px solid var(--pending);" onclick="app.deleteSavedMeal('${existingMeal.id}'); document.getElementById('meal-create-modal').style.display='none';"><i class="fas fa-trash"></i> Delete Saved Meal</button>` : ''}
                 </div>
@@ -6773,140 +6825,6 @@ const app = {
             this.openMealSearchModal(this.selectedNutritionDate, this.activeMealWindow, 'saved');
         }
         this.navigate(this.currentPage, true);
-    },
-    /* SAVE & ASSOCIATE MEALS WITH SPECIFIC MEAL WINDOWS (BREAKFAST, LUNCH, DINNER, SNACKS) */
-    openMealCreateModal(dateStr, mealWindowType = 'Breakfast') {
-        if (dateStr) this.selectedNutritionDate = utils.getLocalISODate(dateStr);
-        if (mealWindowType) this.activeMealWindow = mealWindowType;
-        this.renderMealCreateModal();
-    },
-    renderMealCreateModal() {
-        const modal = document.getElementById('meal-create-modal');
-        if (!modal) return;
-        const dStr = utils.getLocalISODate(this.selectedNutritionDate || new Date());
-        const mType = this.activeMealWindow || 'Breakfast';
-        let html = `
-            <div class="workout-header-sticky">
-                <button type="button" class="btn btn-sm" style="width:auto;" onclick="document.getElementById('meal-create-modal').style.display='none'">Cancel</button>
-                <div style="text-align:center; min-width:0; flex:1;">
-                    <div style="font-size:10px; color:var(--accent-color); font-weight:900; text-transform:uppercase;">CREATE SAVED MEAL</div>
-                    <div style="font-weight:900; font-size:16px;">Save & Associate with Meal Window</div>
-                </div>
-                <button type="button" class="btn btn-sm btn-success" style="width:auto;" onclick="app.saveAndLogBuiltMeal('${dStr}')">Save & Log</button>
-            </div>
-            <div style="padding:16px; overflow-y:auto; flex:1; padding-bottom:90px;">
-                <div class="card" style="padding:16px;">
-                    <label style="font-size:11px; color:var(--text-secondary); font-weight:bold; text-transform:uppercase;">Meal Name</label>
-                    <input type="text" id="create-meal-name" class="edit-input" placeholder="e.g. Morning Eggs & Toast, Chicken Burrito Bowl, Post-Lift Shake">
-                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:6px;">
-                        <div>
-                            <label style="font-size:11px; color:var(--text-secondary); font-weight:bold; text-transform:uppercase;">Calories (kcal)</label>
-                            <input type="number" id="create-meal-cal" class="edit-input" placeholder="600">
-                        </div>
-                        <div>
-                            <label style="font-size:11px; color:var(--text-secondary); font-weight:bold; text-transform:uppercase;">Protein (g)</label>
-                            <input type="number" step="0.1" id="create-meal-pro" class="edit-input" placeholder="45">
-                        </div>
-                        <div>
-                            <label style="font-size:11px; color:var(--text-secondary); font-weight:bold; text-transform:uppercase;">Carbs (g)</label>
-                            <input type="number" step="0.1" id="create-meal-car" class="edit-input" placeholder="60">
-                        </div>
-                        <div>
-                            <label style="font-size:11px; color:var(--text-secondary); font-weight:bold; text-transform:uppercase;">Fat (g)</label>
-                            <input type="number" step="0.1" id="create-meal-fat" class="edit-input" placeholder="18">
-                        </div>
-                    </div>
-                    <label style="font-size:11px; color:var(--text-secondary); font-weight:bold; text-transform:uppercase; display:block; margin-top:8px; margin-bottom:6px;">Associate with Meal Window(s) (Appears at top when selected):</label>
-                    <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap:8px; margin-bottom:16px;">
-                        ${['Breakfast', 'Lunch', 'Dinner', 'Snacks'].map(w => `
-                            <label style="display:flex; align-items:center; gap:8px; padding:10px; border-radius:10px; background:var(--surface-elevated); border:1px solid var(--border); font-weight:800; font-size:13px; cursor:pointer;">
-                                <input type="checkbox" class="create-meal-window-cb" value="${w}" ${w.toLowerCase() === mType.toLowerCase() ? 'checked' : ''} style="width:18px; height:18px;">
-                                <span>${w}</span>
-                            </label>
-                        `).join('')}
-                    </div>
-                    <div style="display:flex; gap:10px;">
-                        <button type="button" class="btn btn-primary" onclick="app.saveAndLogBuiltMeal('${dStr}', false)"><i class="fas fa-bookmark"></i> Save Meal Only</button>
-                        <button type="button" class="btn btn-success" onclick="app.saveAndLogBuiltMeal('${dStr}', true)"><i class="fas fa-check"></i> Save & Log to ${mType}</button>
-                    </div>
-                </div>
-            </div>
-        `;
-        modal.innerHTML = html;
-        modal.style.display = 'flex';
-    },
-    saveAndLogBuiltMeal(dateStr, alsoLog = true) {
-        const name = (document.getElementById('create-meal-name')?.value || '').trim();
-        let cal = parseFloat(document.getElementById('create-meal-cal')?.value) || 0;
-        const pro = parseFloat(document.getElementById('create-meal-pro')?.value) || 0;
-        const car = parseFloat(document.getElementById('create-meal-car')?.value) || 0;
-        const fat = parseFloat(document.getElementById('create-meal-fat')?.value) || 0;
-        if (!name) {
-            alert('Please enter a meal name.');
-            return;
-        }
-        if (cal === 0 && (pro > 0 || car > 0 || fat > 0)) {
-            cal = Math.round(pro * 4 + car * 4 + fat * 9);
-        }
-        const selectedWindows = [];
-        document.querySelectorAll('.create-meal-window-cb:checked').forEach(cb => selectedWindows.push(cb.value));
-        const mType = this.activeMealWindow || selectedWindows[0] || 'Breakfast';
-        if (selectedWindows.length === 0) selectedWindows.push(mType);
-
-        const counts = { Breakfast: 0, Lunch: 0, Dinner: 0, Snacks: 0 };
-        selectedWindows.forEach(w => { counts[w] = 1; });
-
-        const newMeal = {
-            id: 'sm_' + utils.generateId(),
-            name,
-            cal: Math.round(cal),
-            pro: Math.round(pro * 10) / 10,
-            car: Math.round(car * 10) / 10,
-            fat: Math.round(fat * 10) / 10,
-            mealTypes: selectedWindows,
-            useCounts: counts
-        };
-        if (!store.state.savedMeals) store.state.savedMeals = [];
-        store.state.savedMeals.unshift(newMeal);
-        store.save();
-        document.getElementById('meal-create-modal').style.display = 'none';
-        if (alsoLog) {
-            this.logSavedMealToDay(newMeal.id, dateStr, mType);
-        } else {
-            this.triggerXPToast(`Saved "${name}" to ${selectedWindows.join(', ')}`);
-            if (document.getElementById('meal-search-modal').style.display === 'flex') {
-                this.openMealSearchModal(dateStr, mType, 'common');
-            } else {
-                this.navigate(this.currentPage, true);
-            }
-        }
-    },
-    editSavedMealTemplate(smId) {
-        const sm = (store.state.savedMeals || []).find(x => x.id === smId);
-        if (!sm) return;
-        const newName = prompt('Edit Saved Meal Name:', sm.name);
-        if (newName === null) return;
-        const newCal = prompt(`Calories (kcal) for "${newName}":`, sm.cal);
-        if (newCal === null) return;
-        const newPro = prompt(`Protein (g) for "${newName}":`, sm.pro);
-        if (newPro === null) return;
-        const newCar = prompt(`Carbs (g) for "${newName}":`, sm.car);
-        if (newCar === null) return;
-        const newFat = prompt(`Fat (g) for "${newName}":`, sm.fat);
-        if (newFat === null) return;
-        sm.name = newName.trim() || sm.name;
-        sm.cal = Math.max(0, Math.round(parseFloat(newCal) || 0));
-        sm.pro = Math.max(0, Math.round((parseFloat(newPro) || 0) * 10) / 10);
-        sm.car = Math.max(0, Math.round((parseFloat(newCar) || 0) * 10) / 10);
-        sm.fat = Math.max(0, Math.round((parseFloat(newFat) || 0) * 10) / 10);
-        store.save();
-        this.openMealSearchModal(this.selectedNutritionDate, this.activeMealWindow, 'common');
-    },
-    deleteSavedMeal(smId) {
-        if (!confirm("Delete this saved meal template?")) return;
-        store.state.savedMeals = (store.state.savedMeals || []).filter(m => m.id !== smId);
-        store.save();
-        this.openMealSearchModal(this.selectedNutritionDate, this.activeMealWindow, 'common');
     },
     /* ACTION PLAN OVERRIDES, PINNED GOALS, PROFILE & SETTINGS */
     toggleActionPlanOverride(dateStr, key, autoState) {
@@ -7226,6 +7144,6 @@ if ('serviceWorker' in navigator) {
 <input type="file" id="progress-photo-input" accept="image/*" style="display:none;" onchange="app.handleProgressPhotoUpload(event)">
 <input type="file" id="fit-file-input" accept=".fit" style="display:none;" onchange="app.handleWorkoutFileUpload(event, 'fit')">
 <input type="file" id="csv-file-input" accept=".csv,text/csv" style="display:none;" onchange="app.handleWorkoutFileUpload(event, 'csv')">
-<input type="file" id="json-file-input" accept=".json,application/json" style="display:none;" onchange="app.handleJSONFileImport(event)">
+<input type="file" id="json-file-input" accept="application/json,.json" style="display:none;" onchange="app.handleJSONFileImport(event)">
 </body>
 </html>
